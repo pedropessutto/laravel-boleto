@@ -507,7 +507,7 @@ class Pdf extends AbstractPdf implements PdfContract
         $this->Ln(3);
         $this->Cell(0, 15, '', 0, 1, 'L');
         $temPixBarras = $this->boleto[$i]->getPixQrCode() !== null && $this->localizacao_pix == self::PIX_COD_BARRAS;
-        $this->i25($this->GetX(), $this->GetY() - 15, $this->boleto[$i]->getCodigoBarras(), $temPixBarras ? .8 : .9, 17);
+        $this->i25($this->GetX(), $this->GetY() - 15, $this->boleto[$i]->getCodigoBarras(), $temPixBarras ? .7 : .9, 17);
 
         if ($temPixBarras) {
             $xPix = 130;

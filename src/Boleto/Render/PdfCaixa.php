@@ -526,7 +526,8 @@ class PdfCaixa extends AbstractPdf implements PdfContract
         $this->Cell(50, $this->desc, $this->_('Autenticação Mecânica - Ficha de Compensação'), 'LR', 1);
 
         $this->Cell(120, 15, '', 0, 1, 'LR');
-        $this->i25($this->GetX(), $this->GetY() - 15, $this->boleto[$i]->getCodigoBarras(), 0.8, 17);
+        $temPix = $this->boleto[$i]->getPixQrCode() !== null;
+        $this->i25($this->GetX(), $this->GetY() - 15, $this->boleto[$i]->getCodigoBarras(), $temPix ? 0.7 : 0.8, 17);
         //$this->Cell(170, $this->desc, $this->_(''), 'LR',1,'R');
 
         $msgSac = 'SAC CAIXA: 0800 726 0101 (informações, reclamações, sugestões e elogios)  Para pessoas com deficiência auditiva ou de fala: 0800 726 2492 Ouvidoria: 0800 725 7474 caixa.gov.br';
@@ -563,7 +564,8 @@ class PdfCaixa extends AbstractPdf implements PdfContract
     {
         $this->Ln(3);
         $this->Cell(0, 15, '', 0, 1, 'L');
-        $this->i25($this->GetX(), $this->GetY() - 15, $this->boleto[$i]->getCodigoBarras(), 0.8, 17);
+        $temPix = $this->boleto[$i]->getPixQrCode() !== null;
+        $this->i25($this->GetX(), $this->GetY() - 15, $this->boleto[$i]->getCodigoBarras(), $temPix ? 0.7 : 0.8, 17);
     }
 
     /**
